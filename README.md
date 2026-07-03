@@ -28,31 +28,34 @@ Permitir que usuários votem (like/dislike) em jogos cadastrados por administrad
 Aplicação monolítica em PHP com HTML embutido. Utiliza sessões para autenticação e MySQL para persistência.
 
 ```
-projeto_votacao_jogos/
-├── includes/
-│   └── conexao.php           # Conexão com MySQL
-├── uploads/                  # Imagens dos jogos
-├── index.php                 # Página inicial / login
-├── login_admin.php           # Login do administrador
-├── login_usuario.php         # Login do usuário
-├── cadastro_jogo.php         # Cadastro de jogos (admin)
-├── cadastro_usuario.php      # Cadastro de usuários (admin)
-├── votar.php                 # Página de votação
-├── logout.php                # Logout
-├── README.md
-└── .gitignore
+├── projeto_votacao_jogos/
+│   ├── includes/
+│   │   └── conexao.php           # Conexão com MySQL
+│   ├── uploads/                  # Imagens dos jogos
+│   ├── index.php                 # Página inicial / login
+│   ├── login_admin.php           # Login do administrador
+│   ├── login_usuario.php         # Login do usuário
+│   ├── cadastro_jogo.php         # Cadastro de jogos (admin)
+│   ├── cadastro_usuario.php      # Cadastro de usuários (admin)
+│   ├── votar.php                 # Página de votação
+│   ├── logout.php                # Logout
+│   └── .gitignore
+├── projeto_votacao_jogos.sql     # Script de criação do banco
+├── Diagrama DER - Workbench.pdf  # Modelo entidade-relacionamento
+├── Levantamento de Requisitos.pdf
+└── README.md
 ```
 
 ## Instalação
 
 1. Certifique-se de ter PHP e MySQL instalados.
-2. Execute o script SQL localizado na raiz do projeto:
+2. Execute o script SQL para criar o banco:
 
 ```bash
-mysql -u root -p < /caminho/projeto_votacao_jogos.sql
+mysql -u root -p < projeto_votacao_jogos.sql
 ```
 
-3. Configure a conexão em `includes/conexao.php`:
+3. Configure a conexão em `projeto_votacao_jogos/includes/conexao.php`:
 
 ```php
 $host = "localhost";
@@ -66,7 +69,7 @@ $banco = "votacao_jogos";
 ## Execução
 
 ```bash
-php -S localhost:8000
+php -S localhost:8000 -t projeto_votacao_jogos
 ```
 
 Acesse `http://localhost:8000` no navegador.
